@@ -1,443 +1,101 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111111">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111111">
 <meta name="description" content="Официальный портал разработки Tornado Intercept Official — REDMONT. Разработка завершена, идёт финальное тестирование.">
 <title>TORNADO INTERCEPT OFFICIAL — Development Portal</title>
 <style>
 :root{--bg:#0b0b0d;--panel:#151518;--panel2:#202025;--text:#f3f3f4;--muted:#a5a5ad;--red:#e32636;--line:#303037}
-*{box-sizing:border-box}
-body{margin:0;padding:32px 16px;overflow-x:hidden;background:radial-gradient(ellipse at 85% 0%,rgba(227,38,54,.16),transparent 38%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
-.ambient{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;filter:blur(90px);opacity:.13;z-index:-1;animation:drift 12s ease-in-out infinite alternate}
-.ambient.one{background:#e32636;top:12%;left:-190px}.ambient.two{background:#8d101d;right:-210px;bottom:4%;animation-delay:-5s}
-@keyframes drift{from{transform:translate3d(0,-18px,0) scale(.92)}to{transform:translate3d(35px,28px,0) scale(1.12)}}
-.page{width:min(900px,100%);margin:0 auto}
-header{padding:30px;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:16px;background:linear-gradient(135deg,#19191d,#101013);box-shadow:0 18px 50px rgba(0,0,0,.28);position:relative;overflow:hidden;animation:header-in .85s cubic-bezier(.2,.8,.2,1) both}
-header:after{content:"";position:absolute;top:-70%;left:-45%;width:35%;height:240%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);animation:scan 7s ease-in-out 1.2s infinite;pointer-events:none}
-@keyframes scan{0%,55%{left:-45%}100%{left:130%}}@keyframes header-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-.eyebrow{color:var(--red);font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
-h1{margin:10px 0 8px;font-size:clamp(28px,5vw,43px);line-height:1.12}.subtitle{color:var(--muted);margin:0}
-.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.chip{border:1px solid var(--line);background:#202025;color:#dddde1;border-radius:999px;padding:6px 11px;font-size:13px}
-main{display:grid;gap:15px;margin-top:18px}
-section{padding:23px 25px;border:1px solid var(--line);border-radius:14px;background:rgba(21,21,24,.96);opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1),border-color .25s ease,box-shadow .25s ease}
-section.visible{opacity:1;transform:translateY(0)}section:hover{border-color:rgba(227,38,54,.45);box-shadow:0 10px 28px rgba(0,0,0,.2)}
-h2{margin:0 0 12px;font-size:20px}h2 .emoji{margin-right:8px}p{margin:0 0 10px}p:last-child{margin-bottom:0}
-ul,ol{margin:8px 0 0;padding-left:22px}li{padding:3px 0}li::marker{color:var(--red)}strong{color:#fff}
-.progress-card{border-color:rgba(227,38,54,.55);background:linear-gradient(135deg,rgba(227,38,54,.12),#151518 58%)}
-.progress-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.percent{color:var(--red);font-size:42px;font-weight:900;line-height:1;text-shadow:0 0 22px rgba(227,38,54,.28)}
-.percent.test-percent{color:#e6b85c;text-shadow:0 0 22px rgba(230,184,92,.22)}
-.track{height:12px;margin:17px 0 12px;overflow:hidden;border-radius:99px;background:#303037}
-.fill,.test-fill{height:100%;border-radius:inherit;transform-origin:left}
-.fill{width:100%;background:linear-gradient(90deg,#a91020,#f04452);box-shadow:0 0 18px rgba(227,38,54,.35);animation:progress-fill 1.8s cubic-bezier(.2,.8,.2,1) .45s both}
-.test-fill{width:60%;background:linear-gradient(90deg,#a97819,#e6b85c);box-shadow:0 0 18px rgba(230,184,92,.3);animation:test-progress-fill 1.8s cubic-bezier(.2,.8,.2,1) .45s both}
-@keyframes progress-fill{from{width:0}to{width:100%}}
-@keyframes test-progress-fill{from{width:0}to{width:60%}}
-.note{color:var(--muted);font-size:13px}
-.community-card,.feedback-card,.update-card,.systems-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#19191d,#111114)}
-.community-card:before{content:"";position:absolute;width:220px;height:220px;right:-90px;top:-110px;border-radius:50%;background:rgba(227,38,54,.12);filter:blur(28px);pointer-events:none}
-.community-intro{color:var(--muted);margin-bottom:18px}
-.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;position:relative}
-.social-link,.social-pending{min-height:74px;display:flex;align-items:center;gap:13px;padding:14px 16px;border-radius:12px;text-decoration:none;color:var(--text);border:1px solid var(--line);background:#202025;transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease}
-.social-link:hover{transform:translateY(-3px);border-color:rgba(227,38,54,.75);background:#292027;box-shadow:0 8px 24px rgba(0,0,0,.22)}
-.social-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:11px;background:rgba(227,38,54,.13);font-size:21px}
-.social-copy{min-width:0;display:flex;flex-direction:column}.social-copy strong{font-size:14px}.social-copy small{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
-.social-pending{opacity:.72;cursor:default}
-.status{display:inline-flex;align-items:center;gap:6px;width:fit-content;margin-top:4px;color:#e6b8bd;font-size:11px}
-.status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 8px rgba(227,38,54,.65)}
-.community-foot{margin-top:16px;padding-top:13px;border-top:1px solid var(--line);color:#85858e;font-size:12px}
+*{box-sizing:border-box}body{margin:0;padding:32px 16px;overflow-x:hidden;background:radial-gradient(ellipse at 85% 0%,rgba(227,38,54,.16),transparent 38%),var(--bg);color:var(--text);font:16px/1.6 Arial,Helvetica,sans-serif}
+.ambient{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;filter:blur(90px);opacity:.13;z-index:-1;animation:drift 12s ease-in-out infinite alternate}.ambient.one{background:#e32636;top:12%;left:-190px}.ambient.two{background:#8d101d;right:-210px;bottom:4%;animation-delay:-5s}
+@keyframes drift{to{transform:translate(35px,28px) scale(1.12)}}.page{width:min(900px,100%);margin:auto}
+header{padding:30px;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:16px;background:linear-gradient(135deg,#19191d,#101013);box-shadow:0 18px 50px #0005;position:relative;overflow:hidden}
+.eyebrow{color:var(--red);font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase}h1{margin:10px 0 8px;font-size:clamp(28px,5vw,43px);line-height:1.12}.subtitle,.note{color:var(--muted)}.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.chip{border:1px solid var(--line);background:#202025;color:#dddde1;border-radius:999px;padding:6px 11px;font-size:13px}
+h2{margin:0 0 12px;font-size:20px}h2 .emoji{margin-right:8px}p{margin:0 0 10px}p:last-child{margin-bottom:0}ul{margin:8px 0 0;padding-left:22px}li{padding:3px 0}li::marker{color:var(--red)}strong{color:#fff}
+.page-view{display:none!important;gap:15px;margin-top:18px}.page-view.active{display:grid!important}.page-view section{opacity:1;transform:none}.page-view .home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.page-view .home-grid section{height:100%}
+section{padding:23px 25px;border:1px solid var(--line);border-radius:14px;background:rgba(21,21,24,.96);transition:border-color .25s,box-shadow .25s}section:hover{border-color:#e3263677;box-shadow:0 10px 28px #0003}
+.progress-card{border-color:#e326368c;background:linear-gradient(135deg,#e3263620,#151518 58%)}.progress-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.percent{color:var(--red);font-size:42px;font-weight:900;line-height:1}.percent.test-percent{color:#e6b85c}
+.track{height:12px;margin:17px 0 12px;overflow:hidden;border-radius:99px;background:#303037}.fill,.test-fill{height:100%;border-radius:inherit}.fill{width:100%;background:linear-gradient(90deg,#a91020,#f04452)}.test-fill{width:80%;background:linear-gradient(90deg,#a97819,#e6b85c)}
+.systems-card,.update-card,.community-card,.feedback-card{background:linear-gradient(145deg,#19191d,#111114)}.update-list,.system-list{display:grid;gap:10px;margin-top:16px}.update-item{padding:15px;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;background:#202025}.update-date{color:var(--red);font-size:12px;font-weight:800;letter-spacing:1px}.update-item h3{margin:5px 0;font-size:16px}.update-item p{color:var(--muted);font-size:14px}
+.system-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;background:#202025;border:1px solid var(--line);border-radius:10px}.system-name{font-weight:700;font-size:14px}.system-status{font-size:12px;font-weight:800;white-space:nowrap}.system-status.done{color:#55d69e}.system-status.progress{color:#e6b85c}.system-status.pending{color:#a5a5ad}.system-status:before{content:"●";margin-right:6px}.system-note,.community-intro{color:var(--muted);font-size:13px}
+.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.social-link,.social-pending{min-height:74px;display:flex;align-items:center;gap:13px;padding:14px 16px;border-radius:12px;text-decoration:none;color:var(--text);border:1px solid var(--line);background:#202025}.social-link:hover{border-color:#e32636}.social-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:11px;background:#e3263622;font-size:21px}.social-copy{display:flex;flex-direction:column}.social-copy small{color:var(--muted);font-size:12px}.social-pending{opacity:.72}.status{color:#e6b8bd;font-size:11px}.community-foot{margin-top:16px;padding-top:13px;border-top:1px solid var(--line);color:#85858e;font-size:12px}
+.feedback-tabs{display:flex;gap:8px;margin:14px 0 18px}.feedback-tab{border:1px solid var(--line);border-radius:9px;padding:9px 14px;color:var(--muted);background:#202025;font:inherit;cursor:pointer}.feedback-tab.active{color:#fff;border-color:var(--red);background:#e3263629}
+.feedback-form{display:grid;gap:10px;margin-bottom:18px}.feedback-form input,.feedback-form textarea,.feedback-form select{width:100%;border:1px solid var(--line);border-radius:9px;background:#101014;color:var(--text);padding:12px;font:inherit}.feedback-form textarea{min-height:92px;resize:vertical}.feedback-submit{justify-self:start;border:0;border-radius:9px;padding:11px 17px;background:var(--red);color:white;font-weight:800;cursor:pointer}.feedback-status{min-height:20px;color:var(--muted);font-size:13px}.feedback-list{display:grid;gap:10px}.feedback-item{padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#202025b8;overflow-wrap:anywhere}.feedback-item-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.feedback-author{font-weight:800}.feedback-date{color:#85858e;font-size:12px}.feedback-message{margin-top:7px;white-space:pre-wrap}.feedback-stars{color:#ffbd45;letter-spacing:2px}.feedback-empty,.feedback-summary{color:var(--muted);font-size:14px;padding:12px 0}
 footer{padding:20px 8px 0;color:#777780;text-align:center;font-size:12px}
-.update-list,.system-list{display:grid;gap:10px;margin-top:16px}
-.update-item{padding:15px;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;background:#202025}
-.update-date{color:var(--red);font-size:12px;font-weight:800;letter-spacing:1px}
-.update-item h3{margin:5px 0;font-size:16px}.update-item p{color:var(--muted);font-size:14px}
-.system-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;background:#202025;border:1px solid var(--line);border-radius:10px}
-.system-name{font-weight:700;font-size:14px}.system-status{font-size:12px;font-weight:800;white-space:nowrap}
-.system-status.done{color:#55d69e}.system-status.progress{color:#e6b85c}.system-status.pending{color:#a5a5ad}
-.system-status:before{content:"●";margin-right:6px}.system-note{margin-top:13px;color:var(--muted);font-size:12px}
-.feedback-tabs{display:flex;gap:8px;margin:14px 0 18px}
-.feedback-tab{border:1px solid var(--line);border-radius:9px;padding:9px 14px;color:var(--muted);background:#202025;font:inherit;cursor:pointer;transition:.2s ease}
-.feedback-tab.active{color:#fff;border-color:var(--red);background:rgba(227,38,54,.16)}
-.feedback-form{display:grid;gap:10px;margin-bottom:18px}
-.feedback-form input,.feedback-form textarea,.feedback-form select{width:100%;border:1px solid var(--line);border-radius:9px;background:#101014;color:var(--text);padding:12px;font:inherit;outline:none}
-.feedback-form input:focus,.feedback-form textarea:focus,.feedback-form select:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(227,38,54,.12)}
-.feedback-form textarea{min-height:92px;resize:vertical}
-.feedback-submit{justify-self:start;border:0;border-radius:9px;padding:11px 17px;background:var(--red);color:white;font-weight:800;font-size:14px;cursor:pointer;transition:transform .2s ease,filter .2s ease}
-.feedback-submit:hover{transform:translateY(-2px);filter:brightness(1.12)}
-.feedback-status{min-height:20px;color:var(--muted);font-size:13px}.feedback-list{display:grid;gap:10px}
-.feedback-item{padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(32,32,37,.72);overflow-wrap:anywhere}
-.feedback-item-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.feedback-author{font-weight:800}.feedback-date{color:#85858e;font-size:12px}
-.feedback-message{margin-top:7px;white-space:pre-wrap}.feedback-stars{color:#ffbd45;letter-spacing:2px}
-.feedback-empty{color:var(--muted);padding:12px 0;font-size:14px}
-.feedback-summary{color:var(--muted);font-size:13px;margin:-5px 0 13px}
-@media(max-width:560px){body{padding:16px 10px}header,section{padding:20px 17px}.percent{font-size:36px}.social-grid{grid-template-columns:1fr}.feedback-tabs{display:grid;grid-template-columns:1fr 1fr}.feedback-tab{padding:10px 7px}.system-item{align-items:flex-start;flex-direction:column;gap:6px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}section{opacity:1;transform:none}}
-@media print{.ambient,header:after{display:none}section{opacity:1;transform:none}body{background:#fff;color:#171717;padding:0}header,section{background:#fff;color:#171717;box-shadow:none;border-color:#ccc}.subtitle,.note,footer{color:#555}strong,h1,h2{color:#111}.chip{background:#f3f3f3;color:#222;border-color:#ccc}.progress-card{background:#fff}.track{background:#ddd}}
-
-/* ===== Выдвижная боковая навигация ===== */
-.menu-toggle {
-  position: fixed; top: 18px; left: 18px; z-index: 1202;
-  width: 48px; height: 48px; border: 1px solid rgba(255,70,70,.55);
-  border-radius: 14px; color: #fff; background: rgba(15,15,18,.94);
-  box-shadow: 0 8px 28px rgba(0,0,0,.35), 0 0 18px rgba(220,35,45,.16);
-  display: grid; place-items: center; cursor: pointer;
-  font-size: 25px; line-height: 1; transition: .22s ease;
-  backdrop-filter: blur(12px);
-}
-.menu-toggle:hover { background: #b51f2b; transform: translateY(-1px); }
-.menu-toggle:focus-visible, .sidebar a:focus-visible, .sidebar-close:focus-visible {
-  outline: 2px solid #ff555f; outline-offset: 3px;
-}
-.sidebar-overlay {
-  position: fixed; inset: 0; z-index: 1200; background: rgba(0,0,0,.68);
-  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s ease, visibility .25s ease;
-  backdrop-filter: blur(3px);
-}
-.sidebar-overlay.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
-.sidebar {
-  position: fixed; z-index: 1201; inset: 0 auto 0 0; width: min(330px, 88vw);
-  display: flex; flex-direction: column; padding: 22px 18px 18px;
-  color: #f5f5f5; background: linear-gradient(160deg, #171719 0%, #0b0b0d 72%);
-  border-right: 1px solid rgba(255,55,65,.35);
-  box-shadow: 18px 0 55px rgba(0,0,0,.5);
-  transform: translateX(-105%); transition: transform .28s cubic-bezier(.2,.8,.2,1);
-  overflow: hidden;
-}
-.sidebar.is-open { transform: translateX(0); }
-.sidebar-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding: 3px 2px 20px; border-bottom:1px solid rgba(255,255,255,.09); }
-.sidebar-brand { min-width:0; }
-.sidebar-brand strong { display:block; font-size:17px; letter-spacing:.8px; color:#fff; }
-.sidebar-brand span { display:block; margin-top:5px; font-size:11px; color:#aaa; letter-spacing:1.5px; text-transform:uppercase; }
-.sidebar-close { width:36px; height:36px; flex:0 0 36px; border:1px solid rgba(255,255,255,.12); border-radius:10px; color:#eee; background:#242427; cursor:pointer; font-size:21px; }
-.sidebar-nav { overflow-y:auto; overscroll-behavior:contain; padding:17px 2px 10px; display:flex; flex-direction:column; gap:6px; }
-.sidebar-nav a { display:flex; align-items:center; gap:12px; padding:11px 12px; color:#d5d5d8; text-decoration:none; border:1px solid transparent; border-radius:10px; font-size:14px; transition:background .18s ease, color .18s ease, border-color .18s ease; }
-.sidebar-nav a:hover, .sidebar-nav a:focus-visible { color:#fff; background:rgba(205,35,47,.16); border-color:rgba(255,65,75,.25); }
-.sidebar-nav a .nav-icon { width:22px; text-align:center; font-size:16px; }
-.sidebar-foot { margin-top:auto; padding:13px 4px 2px; border-top:1px solid rgba(255,255,255,.08); color:#85858b; font-size:11px; letter-spacing:.5px; }
-body.sidebar-lock { overflow:hidden; }
-html { scroll-behavior:smooth; scroll-padding-top:85px; }
-@media (max-width:600px) {
-  .menu-toggle { top:12px; left:12px; width:44px; height:44px; border-radius:12px; }
-  .sidebar { width:min(340px, 88vw); padding:18px 14px 14px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sidebar, .sidebar-overlay, .menu-toggle { transition:none; }
-  html { scroll-behavior:auto; }
-}
-
-</style>
-</head>
+.menu-toggle{position:fixed;top:18px;left:18px;z-index:1202;width:48px;height:48px;border:1px solid #ff46468c;border-radius:14px;color:#fff;background:#0f0f12f0;box-shadow:0 8px 28px #0006;display:grid;place-items:center;cursor:pointer;font-size:25px}
+.sidebar-overlay{position:fixed;inset:0;z-index:1200;background:#000b;opacity:0;visibility:hidden;pointer-events:none;transition:.25s}.sidebar-overlay.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.sidebar{position:fixed;z-index:1201;inset:0 auto 0 0;width:min(330px,88vw);display:flex;flex-direction:column;padding:22px 18px 18px;color:#f5f5f5;background:linear-gradient(160deg,#171719,#0b0b0d 72%);border-right:1px solid #ff374659;box-shadow:18px 0 55px #0008;transform:translateX(-105%);transition:transform .28s;overflow:hidden}.sidebar.is-open{transform:translateX(0)}
+.sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 2px 20px;border-bottom:1px solid #ffffff17}.sidebar-brand strong{display:block;font-size:17px;letter-spacing:.8px}.sidebar-brand span{display:block;margin-top:5px;font-size:11px;color:#aaa;letter-spacing:1.5px;text-transform:uppercase}.sidebar-close{width:36px;height:36px;border:1px solid #ffffff20;border-radius:10px;color:#eee;background:#242427;cursor:pointer;font-size:21px}
+.sidebar-nav{overflow-y:auto;padding:17px 2px 10px;display:flex;flex-direction:column;gap:6px}.sidebar-nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;color:#d5d5d8;text-decoration:none;border:1px solid transparent;border-radius:10px;font-size:14px}.sidebar-nav a:hover,.sidebar-nav a.active{color:#fff;background:#cd232f29;border-color:#ff414040}.nav-icon{width:22px;text-align:center}.sidebar-foot{margin-top:auto;padding:13px 4px 2px;border-top:1px solid #ffffff17;color:#85858b;font-size:11px}
+body.sidebar-lock{overflow:hidden}html{scroll-behavior:smooth}
+@media(max-width:600px){body{padding:16px 10px}header,section{padding:20px 17px}.percent{font-size:36px}.social-grid,.page-view .home-grid{grid-template-columns:1fr}.feedback-tabs{display:grid;grid-template-columns:1fr 1fr}.system-item{align-items:flex-start;flex-direction:column;gap:6px}.menu-toggle{top:12px;left:12px;width:44px;height:44px}.sidebar{width:min(340px,88vw);padding:18px 14px 14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media print{.menu-toggle,.sidebar,.sidebar-overlay,.ambient{display:none!important}.page-view{display:grid!important}body{background:#fff;color:#111}.page-view section,header{background:#fff;color:#111}}
+</style></head>
 <body>
+<button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-controls="siteSidebar" aria-expanded="false">☰</button><div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+<aside class="sidebar" id="siteSidebar" aria-label="Главная навигация" aria-hidden="true"><div class="sidebar-head"><div class="sidebar-brand"><strong>TORNADO INTERCEPT</strong><span>Официальный портал</span></div><button class="sidebar-close" id="sidebarClose" aria-label="Закрыть меню">×</button></div>
+<nav class="sidebar-nav">
+<a href="#home" data-page="home" class="active"><span class="nav-icon">⌂</span>Главная</a><a href="#progress" data-page="progress"><span class="nav-icon">▰</span>Прогресс проекта</a><a href="#vehicles" data-page="vehicles"><span class="nav-icon">🚙</span>Автомобили</a><a href="#map" data-page="map"><span class="nav-icon">🗺</span>Карта REDMONT</a><a href="#interface" data-page="interface"><span class="nav-icon">▣</span>Интерфейс</a><a href="#weather" data-page="weather"><span class="nav-icon">⛈</span>Погодная система</a><a href="#testing" data-page="testing"><span class="nav-icon">✓</span>Тестирование</a><a href="#release" data-page="release"><span class="nav-icon">🚀</span>Подготовка к релизу</a><a href="#systems" data-page="systems"><span class="nav-icon">⌁</span>Мониторинг систем</a><a href="#updates" data-page="updates"><span class="nav-icon">◷</span>Журнал обновлений</a><a href="#community" data-page="community"><span class="nav-icon">◎</span>Сообщества</a><a href="#feedback" data-page="feedback"><span class="nav-icon">✉</span>Отзывы</a>
+</nav><div class="sidebar-foot">TORNADO INTERCEPT OFFICIAL · 2026</div></aside>
+<div class="ambient one"></div><div class="ambient two"></div><div class="page">
+<header><div class="eyebrow">Official development status report</div><h1>🌪️ TORNADO INTERCEPT OFFICIAL</h1><p class="subtitle" id="headerSubtitle">Главная страница официального портала проекта</p><div class="meta"><span class="chip" id="currentDate">📅 Загрузка даты...</span><span class="chip">Платформа: Roblox</span><span class="chip">Карта: REDMONT</span><span class="chip">Стиль: чёрно-красный</span><span class="chip">Этап: тестирование</span></div></header>
 
-<button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-controls="siteSidebar" aria-expanded="false">☰</button>
-<div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
-<aside class="sidebar" id="siteSidebar" aria-label="Главная навигация" aria-hidden="true">
-  <div class="sidebar-head">
-    <div class="sidebar-brand">
-      <strong>TORNADO INTERCEPT</strong>
-      <span>Официальный портал</span>
-    </div>
-    <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Закрыть меню">×</button>
-  </div>
-  <nav class="sidebar-nav">
-    <a href="#home"><span class="nav-icon">⌂</span>Главная</a>
-    <a href="#progress"><span class="nav-icon">▰</span>Прогресс проекта</a>
-    <a href="#vehicles"><span class="nav-icon">🚙</span>Автомобили</a>
-    <a href="#map"><span class="nav-icon">🗺</span>Карта REDMONT</a>
-    <a href="#interface"><span class="nav-icon">▣</span>Интерфейс</a>
-    <a href="#weather"><span class="nav-icon">⛈</span>Погодная система</a>
-    <a href="#testing"><span class="nav-icon">✓</span>Тестирование</a>
-    <a href="#release"><span class="nav-icon">🚀</span>Подготовка к релизу</a>
-    <a href="#systems"><span class="nav-icon">⌁</span>Мониторинг систем</a>
-    <a href="#updates"><span class="nav-icon">◷</span>Журнал обновлений</a>
-    <a href="#community"><span class="nav-icon">◎</span>Сообщества</a>
-    <a href="#feedback"><span class="nav-icon">✉</span>Отзывы</a>
-  </nav>
-  <div class="sidebar-foot">TORNADO INTERCEPT OFFICIAL · 2026</div>
-</aside>
-<script>
-(() => {
-  const toggle = document.getElementById('menuToggle');
-  const sidebar = document.getElementById('siteSidebar');
-  const overlay = document.getElementById('sidebarOverlay');
-  const close = document.getElementById('sidebarClose');
-  if (!toggle || !sidebar || !overlay || !close) return;
-
-  const setOpen = (open) => {
-    sidebar.classList.toggle('is-open', open);
-    overlay.classList.toggle('is-open', open);
-    document.body.classList.toggle('sidebar-lock', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-    sidebar.setAttribute('aria-hidden', String(!open));
-    overlay.setAttribute('aria-hidden', String(!open));
-    if (open) close.focus();
-    else toggle.focus();
-  };
-
-  toggle.addEventListener('click', () => setOpen(!sidebar.classList.contains('is-open')));
-  close.addEventListener('click', () => setOpen(false));
-  overlay.addEventListener('click', () => setOpen(false));
-  sidebar.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', event => {
-      const target = document.querySelector(link.getAttribute('href'));
-      if (target) {
-        event.preventDefault();
-        setOpen(false);
-        window.setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
-      } else {
-        setOpen(false);
-      }
-    });
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && sidebar.classList.contains('is-open')) setOpen(false);
-  });
-})();
-</script>
-
-<div class="ambient one"></div><div class="ambient two"></div>
-<div class="page">
-<header id="home">
-  <div class="eyebrow">Official development status report</div>
-  <h1>🌪️ TORNADO INTERCEPT OFFICIAL</h1>
-  <p class="subtitle">Текущий статус проекта — финальное тестирование</p>
-  <div class="meta">
-    <span class="chip" id="currentDate">📅 Загрузка даты...</span>
-    <span class="chip">Платформа: Roblox</span>
-    <span class="chip">Карта: REDMONT</span>
-    <span class="chip">Стиль: чёрно-красный</span>
-    <span class="chip">Этап: тестирование</span>
-  </div>
-</header>
-
-<main>
-<section id="interface">
-  <h2>Общая информация</h2>
-  <p>Разработка <strong>Tornado Intercept Official</strong> официально завершена. Проект перешёл на заключительный этап подготовки — масштабное тестирование игровых систем и проверку игрового процесса.</p>
-  <p>Сейчас основное внимание уделяется поиску ошибок, проверке транспорта, интерфейса, игровых механик, сохранения данных и стабильности проекта.</p>
-  <p><strong>Следующий этап — завершение тестирования и подготовка к открытию игры.</strong></p>
-</section>
-
-<section id="vehicles">
-  <h2><span class="emoji">🚗</span>Автомобили</h2>
-  <ul>
-    <li><strong>VORTEX-7 BASTION</strong> — завершён.</li>
-    <li>Основной автопарк подготовлен к финальной проверке.</li>
-    <li>Проверяются управление, физика, подвеска и поведение автомобилей.</li>
-    <li>Во время тестирования проверяется корректность появления и вызова транспорта.</li>
-    <li>При исправлении ошибок важно сохранить существующие конструкции и системы автомобилей.</li>
-  </ul>
-</section>
-
-<section id="map">
-  <h2><span class="emoji">🗺️</span>Карта REDMONT</h2>
-  <p>REDMONT является основой игрового мира. На карте предусмотрены дороги, городские районы, отдельные локации и инфраструктура.</p>
-  <ul>
-    <li>Городская инфраструктура.</li><li>Дороги и дорожные объекты.</li><li>Заправочные станции.</li>
-    <li>Автомобильный магазин.</li><li>Магазин оборудования.</li><li>База перехватчиков.</li><li>Пригородные территории.</li>
-  </ul>
-  <p>В рамках финального тестирования проверяются доступность локаций, перемещение по карте и корректная работа игровых объектов.</p>
-</section>
-
-<section>
-  <h2><span class="emoji">🖥️</span>Интерфейс</h2>
-  <p>Основной интерфейс выполнен в современном чёрно-красном стиле.</p>
-  <ul>
-    <li><strong>INTERCEPTOR</strong> — режим перехватчика.</li><li><strong>SURVIVAL</strong> — режим выживания.</li>
-    <li>Настройки и информационное окно.</li><li>Отдельные игровые элементы HUD.</li>
-    <li>Проверка кнопок, панелей и отображения информации.</li>
-  </ul>
-</section>
-
-<section id="weather">
-  <h2><span class="emoji">🌪️</span>Погодная система и торнадо</h2>
-  <p>В проекте предусмотрена динамическая система погоды и несколько типов торнадо с различными визуальными эффектами.</p>
-  <p>Во время проверки оцениваются появление торнадо, работа погодных состояний, визуальные эффекты и взаимодействие игровых механик с окружением.</p>
-</section>
-
-<section id="testing">
-  <h2><span class="emoji">🧪</span>Этап финального тестирования</h2>
-  <p>После завершения разработки началась комплексная проверка проекта. Основная задача — убедиться, что ключевые функции работают корректно до открытия игры.</p>
-  <ul>
-    <li>Проверка появления игроков и точек спавна.</li>
-    <li>Проверка автомобилей, гаража и вызова транспорта.</li>
-    <li>Проверка интерфейса, панелей и кнопок.</li>
-    <li>Проверка игровых систем и механик торнадо.</li>
-    <li>Проверка сохранения данных и игровых наград.</li>
-    <li>Поиск ошибок и проверка стабильности игрового процесса.</li>
-  </ul>
-  <p class="note">Процент тестирования — текущая оценка объёма выполненной проверки, а не гарантия отсутствия ошибок.</p>
-</section>
-
-<section class="progress-card">
-  <div class="progress-top"><div><h2>📊 Разработка проекта</h2><p class="note">Основной этап разработки официально завершён</p></div><div class="percent">100%</div></div>
-  <div class="track" aria-label="Разработка завершена на 100%"><div class="fill"></div></div>
-  <p><strong>Разработка Tornado Intercept Official завершена на 100%.</strong> Основной функционал и подготовка проекта завершены. Команда перешла к финальной проверке перед релизом.</p>
-</section>
-
-<section class="progress-card">
-  <div class="progress-top"><div><h2>🧪 Финальное тестирование</h2><p class="note">Проверка игровых систем и исправление ошибок</p></div><div class="percent test-percent">60%</div></div>
-  <div class="track" aria-label="Тестирование пройдено на 60%"><div class="test-fill"></div></div>
-  <p><strong>60% тестирования уже пройдено.</strong> Проверка проекта продолжается. Оставшаяся часть включает дополнительные испытания игровых механик, транспорта и стабильности.</p>
-  <p class="note">Показатель будет обновляться по мере прохождения проверок.</p>
-</section>
-
-<section class="systems-card" id="release">
-  <h2>🚀 Подготовка к релизу</h2>
-  <p class="note">Последний этап перед открытием Tornado Intercept Official.</p>
-  <div class="system-list">
-    <div class="system-item"><span class="system-name">Завершение разработки</span><span class="system-status done">100%</span></div>
-    <div class="system-item"><span class="system-name">Проверка игровых систем</span><span class="system-status progress">60%</span></div>
-    <div class="system-item"><span class="system-name">Поиск и исправление ошибок</span><span class="system-status progress">В процессе</span></div>
-    <div class="system-item"><span class="system-name">Финальная подготовка</span><span class="system-status pending">Ожидается</span></div>
-    <div class="system-item"><span class="system-name">Открытие проекта</span><span class="system-status pending">Ожидается</span></div>
-  </div>
-  <p class="system-note">Дата открытия будет объявлена после завершения тестирования.</p>
-</section>
-
-<section class="systems-card" id="systems">
-  <h2>🖥️ Мониторинг игровых систем</h2>
-  <p class="note">Текущее состояние основных компонентов проекта.</p>
-  <div class="system-list" id="systemList"></div>
-  <p class="system-note">Статусы отражают текущую оценку разработки и обновляются разработчиком. Это не автоматическая проверка Roblox-серверов.</p>
-</section>
-
-<section class="update-card" id="updates">
-  <h2>📋 Журнал обновлений</h2>
-  <p class="note">Последние события и изменения в разработке проекта.</p>
-  <div class="update-list">
-    <article class="update-item"><div class="update-date">27 НОЯБРЯ 2026</div><h3>Разработка официально завершена!</h3><p>Основной этап разработки Tornado Intercept Official достиг 100%. Проект перешёл к финальному тестированию. На данный момент проверено уже 60% игрового процесса. Продолжается поиск ошибок и подготовка к предстоящему релизу.</p></article>
-    <article class="update-item"><div class="update-date">22 НОЯБРЯ 2026</div><h3>Официальное название проекта</h3><p>Начат переход к названию Tornado Intercept Official, чтобы отличать оригинальный проект от копий.</p></article>
-    <article class="update-item"><div class="update-date">22 НОЯБРЯ 2026</div><h3>Обновление официального сайта</h3><p>Добавлены мониторинг игровых систем и журнал обновлений проекта.</p></article>
-    <article class="update-item"><div class="update-date">21 НОЯБРЯ 2026</div><h3>Продолжение разработки</h3><p>Продолжалась работа над игровыми механиками, транспортом и системами перехвата.</p></article>
-  </div>
-</section>
-
-<section class="community-card" id="community">
-  <h2><span class="emoji">🌐</span>Наши сообщества</h2>
-  <p class="community-intro">Следите за новостями, обновлениями и развитием Tornado Intercept в наших социальных сетях.</p>
-  <div class="social-grid">
-    <a class="social-link" href="https://t.me/Varius_TikTok" target="_blank" rel="noopener noreferrer"><span class="social-icon">✈️</span><span class="social-copy"><strong>Telegram-канал</strong><small>@Varius_TikTok</small></span></a>
-    <a class="social-link" href="https://t.me/Tornado_Interceptor2" target="_blank" rel="noopener noreferrer"><span class="social-icon">💬</span><span class="social-copy"><strong>Telegram-сообщество</strong><small>@Tornado_Interceptor2</small></span></a>
-    <div class="social-pending"><span class="social-icon">🎵</span><span class="social-copy"><strong>TikTok</strong><span class="status">В процессе</span></span></div>
-    <div class="social-pending"><span class="social-icon">▶️</span><span class="social-copy"><strong>YouTube</strong><span class="status">В процессе</span></span></div>
-  </div>
-  <div class="community-foot">Официальные площадки проекта TORNADO INTERCEPT OFFICIAL</div>
-</section>
-
-<section class="feedback-card" id="feedback">
-  <h2><span class="emoji">💬</span>Комментарии и отзывы</h2>
-  <p class="community-intro">Оставьте мнение о проекте Tornado Intercept. Важно: эта версия хранит записи только локально в браузере текущего устройства. Другие посетители сайта их не увидят.</p>
-  <div class="feedback-tabs" role="tablist" aria-label="Раздел обратной связи">
-    <button class="feedback-tab active" id="commentsTab" type="button" role="tab" aria-selected="true">Комментарии</button>
-    <button class="feedback-tab" id="reviewsTab" type="button" role="tab" aria-selected="false">Отзывы и оценки</button>
-  </div>
-  <div id="commentsPanel">
-    <form class="feedback-form" id="commentForm">
-      <input id="commentName" maxlength="32" placeholder="Ваше имя или никнейм" aria-label="Ваше имя или никнейм" required>
-      <textarea id="commentText" maxlength="700" placeholder="Напишите комментарий..." aria-label="Комментарий" required></textarea>
-      <button class="feedback-submit" type="submit">Отправить комментарий</button>
-    </form>
-    <div class="feedback-status" id="commentStatus" aria-live="polite"></div>
-    <div class="feedback-list" id="commentsList"><div class="feedback-empty">Загрузка комментариев...</div></div>
-  </div>
-  <div id="reviewsPanel" hidden>
-    <div class="feedback-summary" id="reviewsSummary">Пока нет оценок.</div>
-    <form class="feedback-form" id="reviewForm">
-      <input id="reviewName" maxlength="32" placeholder="Ваше имя или никнейм" aria-label="Ваше имя или никнейм" required>
-      <select id="reviewRating" aria-label="Оценка проекта" required>
-        <option value="">Выберите оценку</option><option value="5">★★★★★ — Отлично</option><option value="4">★★★★☆ — Хорошо</option>
-        <option value="3">★★★☆☆ — Нормально</option><option value="2">★★☆☆☆ — Есть проблемы</option><option value="1">★☆☆☆☆ — Плохо</option>
-      </select>
-      <textarea id="reviewText" maxlength="700" placeholder="Расскажите подробнее (необязательно)"></textarea>
-      <button class="feedback-submit" type="submit">Отправить отзыв</button>
-    </form>
-    <div class="feedback-status" id="reviewStatus" aria-live="polite"></div>
-    <div class="feedback-list" id="reviewsList"><div class="feedback-empty">Загрузка отзывов...</div></div>
-  </div>
-  <p class="note" style="margin-top:14px">Пожалуйста, не публикуйте личные данные. Отправляя сообщение, вы соглашаетесь с его публичным отображением на странице.</p>
-</section>
+<main class="page-view active" id="page-home" data-title="Главная">
+<section><h2>Добро пожаловать в Tornado Intercept Official</h2><p>Разработка <strong>Tornado Intercept Official</strong> официально завершена. Проект находится на заключительном этапе — финальном тестировании игровых систем и проверке игрового процесса.</p><p>Здесь собрана актуальная информация о проекте, его системах, карте REDMONT и подготовке к релизу.</p></section>
+<div class="home-grid"><section class="progress-card"><div class="progress-top"><div><h2>📊 Разработка</h2><p class="note">Основной этап завершён</p></div><div class="percent">100%</div></div><div class="track"><div class="fill"></div></div><p><strong>Разработка завершена на 100%.</strong></p></section><section class="progress-card"><div class="progress-top"><div><h2>🧪 Тестирование</h2><p class="note">Проверка игровых систем</p></div><div class="percent test-percent">80%</div></div><div class="track"><div class="test-fill"></div></div><p><strong>80% тестирования уже пройдено.</strong></p></section></div>
+<section class="update-card"><h2>📋 Последнее обновление</h2><div class="update-list"><article class="update-item"><div class="update-date">29 НОЯБРЯ 2026</div><h3>Тестирование достигло 80%</h3><p>Проверка проекта продолжается. Следующий фокус — завершение оставшихся проверок и исправление найденных ошибок.</p></article></div></section>
 </main>
-<footer>TORNADO INTERCEPT OFFICIAL · REDMONT · 2026</footer>
-</div>
+
+<main class="page-view" id="page-progress" data-title="Прогресс проекта"><section class="progress-card"><div class="progress-top"><div><h2>📊 Разработка проекта</h2><p class="note">Основной этап разработки официально завершён</p></div><div class="percent">100%</div></div><div class="track"><div class="fill"></div></div><p><strong>Разработка Tornado Intercept Official завершена на 100%.</strong> Основной функционал и подготовка проекта завершены. Команда перешла к финальной проверке перед релизом.</p></section><section class="progress-card"><div class="progress-top"><div><h2>🧪 Финальное тестирование</h2><p class="note">Проверка игровых систем и исправление ошибок</p></div><div class="percent test-percent">80%</div></div><div class="track"><div class="test-fill"></div></div><p><strong>80% тестирования уже пройдено.</strong> Оставшаяся часть включает дополнительные испытания игровых механик, транспорта и стабильности.</p><p class="note">Показатель будет обновляться по мере прохождения проверок.</p></section></main>
+
+<main class="page-view" id="page-vehicles" data-title="Автомобили"><section><h2>🚗 Автомобили</h2><ul><li><strong>VORTEX-7 BASTION</strong> — завершён.</li><li>Основной автопарк подготовлен к финальной проверке.</li><li>Проверяются управление, физика, подвеска и поведение автомобилей.</li><li>Во время тестирования проверяется корректность появления и вызова транспорта.</li><li>При исправлении ошибок важно сохранить существующие конструкции и системы автомобилей.</li></ul></section></main>
+
+<main class="page-view" id="page-map" data-title="Карта REDMONT"><section><h2>🗺️ Карта REDMONT</h2><p>REDMONT является основой игрового мира. На карте предусмотрены дороги, городские районы, отдельные локации и инфраструктура.</p><ul><li>Городская инфраструктура.</li><li>Дороги и дорожные объекты.</li><li>Заправочные станции.</li><li>Автомобильный магазин.</li><li>Магазин оборудования.</li><li>База перехватчиков.</li><li>Пригородные территории.</li></ul><p>В рамках финального тестирования проверяются доступность локаций, перемещение по карте и корректная работа игровых объектов.</p></section></main>
+
+<main class="page-view" id="page-interface" data-title="Интерфейс"><section><h2>🖥️ Интерфейс</h2><p>Основной интерфейс выполнен в современном чёрно-красном стиле.</p><ul><li><strong>INTERCEPTOR</strong> — режим перехватчика.</li><li><strong>SURVIVAL</strong> — режим выживания.</li><li>Настройки и информационное окно.</li><li>Отдельные игровые элементы HUD.</li><li>Проверка кнопок, панелей и отображения информации.</li></ul></section></main>
+
+<main class="page-view" id="page-weather" data-title="Погодная система"><section><h2>🌪️ Погодная система и торнадо</h2><p>В проекте предусмотрена динамическая система погоды и несколько типов торнадо с различными визуальными эффектами.</p><p>Во время проверки оцениваются появление торнадо, работа погодных состояний, визуальные эффекты и взаимодействие игровых механик с окружением.</p></section></main>
+
+<main class="page-view" id="page-testing" data-title="Тестирование"><section><h2>🧪 Этап финального тестирования</h2><p>После завершения разработки началась комплексная проверка проекта. Основная задача — убедиться, что ключевые функции работают корректно до открытия игры.</p><ul><li>Проверка появления игроков и точек спавна.</li><li>Проверка автомобилей, гаража и вызова транспорта.</li><li>Проверка интерфейса, панелей и кнопок.</li><li>Проверка игровых систем и механик торнадо.</li><li>Проверка сохранения данных и игровых наград.</li><li>Поиск ошибок и проверка стабильности игрового процесса.</li></ul><p class="note">Процент тестирования — текущая оценка объёма выполненной проверки, а не гарантия отсутствия ошибок.</p></section><section class="progress-card"><div class="progress-top"><h2>Прогресс проверки</h2><div class="percent test-percent">80%</div></div><div class="track"><div class="test-fill"></div></div><p><strong>80% тестирования пройдено.</strong> Оставшиеся проверки продолжаются.</p></section></main>
+
+<main class="page-view" id="page-release" data-title="Подготовка к релизу"><section class="systems-card"><h2>🚀 Подготовка к релизу</h2><p class="note">Последний этап перед открытием Tornado Intercept Official.</p><div class="system-list"><div class="system-item"><span class="system-name">Завершение разработки</span><span class="system-status done">100%</span></div><div class="system-item"><span class="system-name">Проверка игровых систем</span><span class="system-status progress">80%</span></div><div class="system-item"><span class="system-name">Поиск и исправление ошибок</span><span class="system-status progress">В процессе</span></div><div class="system-item"><span class="system-name">Финальная подготовка</span><span class="system-status pending">Ожидается</span></div><div class="system-item"><span class="system-name">Открытие проекта</span><span class="system-status pending">Ожидается</span></div></div><p class="system-note">Дата открытия будет объявлена после завершения тестирования.</p></section></main>
+
+<main class="page-view" id="page-systems" data-title="Мониторинг систем"><section class="systems-card"><h2>🖥️ Мониторинг игровых систем</h2><p class="note">Текущее состояние основных компонентов проекта.</p><div class="system-list" id="systemList"></div><p class="system-note">Статусы отражают текущую оценку разработки и обновляются разработчиком. Это не автоматическая проверка Roblox-серверов.</p></section></main>
+
+<main class="page-view" id="page-updates" data-title="Журнал обновлений"><section class="update-card"><h2>📋 Журнал обновлений</h2><p class="note">Последние события и изменения в разработке проекта.</p><div class="update-list"><article class="update-item"><div class="update-date">29 НОЯБРЯ 2026</div><h3>Тестирование достигло 80%</h3><p>Проверка проекта продолжается. Основное внимание уделяется оставшимся проверкам игровых механик, транспорта и стабильности.</p></article><article class="update-item"><div class="update-date">27 НОЯБРЯ 2026</div><h3>Разработка официально завершена!</h3><p>Основной этап разработки Tornado Intercept Official достиг 100%. Проект перешёл к финальному тестированию.</p></article><article class="update-item"><div class="update-date">22 НОЯБРЯ 2026</div><h3>Официальное название проекта</h3><p>Начат переход к названию Tornado Intercept Official, чтобы отличать оригинальный проект от копий.</p></article><article class="update-item"><div class="update-date">22 НОЯБРЯ 2026</div><h3>Обновление официального сайта</h3><p>Добавлены мониторинг игровых систем и журнал обновлений проекта.</p></article><article class="update-item"><div class="update-date">21 НОЯБРЯ 2026</div><h3>Продолжение разработки</h3><p>Продолжалась работа над игровыми механиками, транспортом и системами перехвата.</p></article></div></section></main>
+
+<main class="page-view" id="page-community" data-title="Сообщества"><section class="community-card"><h2>🌐 Наши сообщества</h2><p class="community-intro">Следите за новостями, обновлениями и развитием Tornado Intercept в наших социальных сетях.</p><div class="social-grid"><a class="social-link" href="https://t.me/Varius_TikTok" target="_blank" rel="noopener noreferrer"><span class="social-icon">✈️</span><span class="social-copy"><strong>Telegram-канал</strong><small>@Varius_TikTok</small></span></a><a class="social-link" href="https://t.me/Tornado_Interceptor2" target="_blank" rel="noopener noreferrer"><span class="social-icon">💬</span><span class="social-copy"><strong>Telegram-сообщество</strong><small>@Tornado_Interceptor2</small></span></a><div class="social-pending"><span class="social-icon">🎵</span><span class="social-copy"><strong>TikTok</strong><span class="status">В процессе</span></span></div><div class="social-pending"><span class="social-icon">▶️</span><span class="social-copy"><strong>YouTube</strong><span class="status">В процессе</span></span></div></div><div class="community-foot">Официальные площадки проекта TORNADO INTERCEPT OFFICIAL</div></section></main>
+
+<main class="page-view" id="page-feedback" data-title="Отзывы"><section class="feedback-card"><h2>💬 Комментарии и отзывы</h2><p class="community-intro">Оставьте мнение о проекте Tornado Intercept. Эта версия хранит записи только локально в браузере текущего устройства. Другие посетители сайта их не увидят.</p>
+<div class="feedback-tabs" role="tablist"><button class="feedback-tab active" id="commentsTab" type="button" role="tab" aria-selected="true">Комментарии</button><button class="feedback-tab" id="reviewsTab" type="button" role="tab" aria-selected="false">Отзывы и оценки</button></div>
+<div id="commentsPanel"><form class="feedback-form" id="commentForm"><input id="commentName" maxlength="32" placeholder="Ваше имя или никнейм" required><textarea id="commentText" maxlength="700" placeholder="Напишите комментарий..." required></textarea><button class="feedback-submit" type="submit">Отправить комментарий</button></form><div class="feedback-status" id="commentStatus" aria-live="polite"></div><div class="feedback-list" id="commentsList"></div></div>
+<div id="reviewsPanel" hidden><div class="feedback-summary" id="reviewsSummary">Пока нет оценок.</div><form class="feedback-form" id="reviewForm"><input id="reviewName" maxlength="32" placeholder="Ваше имя или никнейм" required><select id="reviewRating" required><option value="">Выберите оценку</option><option value="5">★★★★★ — Отлично</option><option value="4">★★★★☆ — Хорошо</option><option value="3">★★★☆☆ — Нормально</option><option value="2">★★☆☆☆ — Есть проблемы</option><option value="1">★☆☆☆☆ — Плохо</option></select><textarea id="reviewText" maxlength="700" placeholder="Расскажите подробнее (необязательно)"></textarea><button class="feedback-submit" type="submit">Отправить отзыв</button></form><div class="feedback-status" id="reviewStatus" aria-live="polite"></div><div class="feedback-list" id="reviewsList"></div></div>
+<p class="note" style="margin-top:14px">Пожалуйста, не публикуйте личные данные. Отправляя сообщение, вы соглашаетесь с его публичным отображением на странице.</p></section></main>
+<footer>TORNADO INTERCEPT OFFICIAL · REDMONT · 2026</footer></div>
 
 <script>
-// Дата на странице
-const dateElement=document.getElementById("currentDate");
-if(dateElement){dateElement.textContent="📅 "+new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});}
-
-// Статусы задаются разработчиком вручную.
-// Допустимые status: done, progress, pending.
-const projectSystems=[
-  {name:"Основной интерфейс",status:"done",label:"Завершено"},
-  {name:"Кнопка автомобилей",status:"done",label:"Завершено"},
-  {name:"Автомобили и физика",status:"progress",label:"Проверка"},
-  {name:"Система радара",status:"progress",label:"Проверка"},
-  {name:"Сохранение данных",status:"progress",label:"Проверка"},
-  {name:"Система торнадо",status:"progress",label:"Проверка"},
-  {name:"Награды за перехват",status:"progress",label:"Проверка"},
-  {name:"Спавн и игровые точки",status:"progress",label:"Проверка"}
-];
-const systemList=document.getElementById("systemList");
-if(systemList){projectSystems.forEach(system=>{const item=document.createElement("div");item.className="system-item";const name=document.createElement("span");name.className="system-name";name.textContent=system.name;const status=document.createElement("span");status.className="system-status "+system.status;status.textContent=system.label;item.append(name,status);systemList.appendChild(item);});}
-
-// Плавное появление блоков
-const blocks=document.querySelectorAll("main section");
-if("IntersectionObserver" in window){
-  const observer=new IntersectionObserver((entries,obs)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");obs.unobserve(entry.target);}});},{threshold:.12});
-  blocks.forEach(block=>observer.observe(block));
-}else{blocks.forEach(block=>block.classList.add("visible"));}
-
-// Комментарии и отзывы: только LocalStorage этого браузера.
+document.getElementById("currentDate").textContent="📅 "+new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
 (()=>{
-"use strict";
-const STORAGE_KEYS={comments:"tornado_interceptor_comments_v1",reviews:"tornado_interceptor_reviews_v1"};
-const MAX_AGE_MS=30*24*60*60*1000;
-const commentsTab=document.getElementById("commentsTab"),reviewsTab=document.getElementById("reviewsTab");
-const commentsPanel=document.getElementById("commentsPanel"),reviewsPanel=document.getElementById("reviewsPanel");
-const commentsList=document.getElementById("commentsList"),reviewsList=document.getElementById("reviewsList"),reviewsSummary=document.getElementById("reviewsSummary");
-function setFeedbackStatus(id,message){document.getElementById(id).textContent=message;}
-function showFeedbackPanel(panel){const active=panel==="comments";commentsPanel.hidden=!active;reviewsPanel.hidden=active;commentsTab.classList.toggle("active",active);reviewsTab.classList.toggle("active",!active);commentsTab.setAttribute("aria-selected",String(active));reviewsTab.setAttribute("aria-selected",String(!active));}
-commentsTab.addEventListener("click",()=>showFeedbackPanel("comments"));reviewsTab.addEventListener("click",()=>showFeedbackPanel("reviews"));
-function readRecords(key){try{const raw=localStorage.getItem(key);if(raw===null)return[];const parsed=JSON.parse(raw);return Array.isArray(parsed)?parsed:[];}catch(error){console.error("Не удалось прочитать LocalStorage:",error);return null;}}
-function writeRecords(key,records){try{localStorage.setItem(key,JSON.stringify(records));return true;}catch(error){console.error("Не удалось сохранить данные:",error);return false;}}
-function isValidRecord(item,kind){if(!item||typeof item!=="object")return false;if(typeof item.author!=="string"||item.author.length>32)return false;if(typeof item.message!=="string"||item.message.length>700)return false;if(!Number.isFinite(Number(item.created_at)))return false;if(kind==="review"&&(!Number.isInteger(Number(item.rating))||Number(item.rating)<1||Number(item.rating)>5))return false;return true;}
-function cleanExpired(key,kind){const records=readRecords(key);if(records===null)return null;const now=Date.now();const fresh=records.filter(item=>isValidRecord(item,kind)&&now-Number(item.created_at)<MAX_AGE_MS&&now>=Number(item.created_at));if(fresh.length!==records.length)writeRecords(key,fresh);return fresh;}
-function createEmpty(container,message){const empty=document.createElement("div");empty.className="feedback-empty";empty.textContent=message;container.append(empty);}
-function addFeedbackItem(container,item,isReview){const article=document.createElement("article");article.className="feedback-item";const top=document.createElement("div");top.className="feedback-item-top";const author=document.createElement("span");author.className="feedback-author";author.textContent=item.author||"Гость";const date=document.createElement("span");date.className="feedback-date";date.textContent=new Date(Number(item.created_at)).toLocaleDateString("ru-RU");top.append(author,date);article.append(top);if(isReview){const stars=document.createElement("div");stars.className="feedback-stars";const rating=Number(item.rating);stars.textContent="★".repeat(rating)+"☆".repeat(5-rating);article.append(stars);}if(item.message){const message=document.createElement("div");message.className="feedback-message";message.textContent=item.message;article.append(message);}container.append(article);}
-function renderFeedback(){
- const comments=cleanExpired(STORAGE_KEYS.comments,"comment"),reviews=cleanExpired(STORAGE_KEYS.reviews,"review");
- commentsList.replaceChildren();reviewsList.replaceChildren();
- if(comments===null){createEmpty(commentsList,"Не удалось прочитать комментарии из памяти браузера.");setFeedbackStatus("commentStatus","Проверьте настройки хранения данных браузера.");}
- else if(!comments.length)createEmpty(commentsList,"Комментариев пока нет. Будьте первым!");
- else{comments.sort((a,b)=>Number(b.created_at)-Number(a.created_at));comments.forEach(item=>addFeedbackItem(commentsList,item,false));}
- if(reviews===null){createEmpty(reviewsList,"Не удалось прочитать отзывы из памяти браузера.");reviewsSummary.textContent="Не удалось рассчитать среднюю оценку.";setFeedbackStatus("reviewStatus","Проверьте настройки хранения данных браузера.");}
- else if(!reviews.length){createEmpty(reviewsList,"Отзывов пока нет. Оставьте первый!");reviewsSummary.textContent="Пока нет оценок.";}
- else{reviews.sort((a,b)=>Number(b.created_at)-Number(a.created_at));reviews.forEach(item=>addFeedbackItem(reviewsList,item,true));const average=reviews.reduce((sum,item)=>sum+Number(item.rating),0)/reviews.length;reviewsSummary.textContent=`Средняя оценка: ${average.toFixed(1)} / 5 · Всего отзывов: ${reviews.length}`;}
-}
-function submitFeedback(kind,authorValue,messageValue,ratingValue,statusId,formId){
- const author=authorValue.trim(),message=messageValue.trim();
- if(!author||author.length>32){setFeedbackStatus(statusId,"Укажите имя длиной не более 32 символов.");return;}
- if(message.length>700||(kind==="comment"&&!message)){setFeedbackStatus(statusId,"Текст должен быть не длиннее 700 символов и не должен быть пустым.");return;}
- const key=kind==="comment"?STORAGE_KEYS.comments:STORAGE_KEYS.reviews;const records=cleanExpired(key,kind);
- if(records===null){setFeedbackStatus(statusId,"Нет доступа к LocalStorage. Проверьте настройки браузера.");return;}
- const record={author,message,created_at:Date.now()};
- if(kind==="review"){const rating=Number(ratingValue);if(!Number.isInteger(rating)||rating<1||rating>5){setFeedbackStatus(statusId,"Выберите оценку от 1 до 5 звёзд.");return;}record.rating=rating;}
- records.unshift(record);
- if(!writeRecords(key,records)){setFeedbackStatus(statusId,"Не удалось сохранить запись. Возможно, хранилище заполнено или отключено.");return;}
- document.getElementById(formId).reset();setFeedbackStatus(statusId,"Сохранено в этом браузере. Запись автоматически удалится через 30 дней.");renderFeedback();
-}
-document.getElementById("commentForm").addEventListener("submit",event=>{event.preventDefault();submitFeedback("comment",document.getElementById("commentName").value,document.getElementById("commentText").value,null,"commentStatus","commentForm");});
-document.getElementById("reviewForm").addEventListener("submit",event=>{event.preventDefault();submitFeedback("review",document.getElementById("reviewName").value,document.getElementById("reviewText").value,document.getElementById("reviewRating").value,"reviewStatus","reviewForm");});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderFeedback();});
-window.setInterval(renderFeedback,60000);
-window.addEventListener("storage",event=>{if(event.key===STORAGE_KEYS.comments||event.key===STORAGE_KEYS.reviews)renderFeedback();});
-renderFeedback();
+const toggle=document.getElementById("menuToggle"),sidebar=document.getElementById("siteSidebar"),overlay=document.getElementById("sidebarOverlay"),close=document.getElementById("sidebarClose"),links=[...sidebar.querySelectorAll("[data-page]")],views=[...document.querySelectorAll(".page-view")],subtitle=document.getElementById("headerSubtitle");
+function menu(open){sidebar.classList.toggle("is-open",open);overlay.classList.toggle("is-open",open);document.body.classList.toggle("sidebar-lock",open);toggle.setAttribute("aria-expanded",String(open));sidebar.setAttribute("aria-hidden",String(!open));overlay.setAttribute("aria-hidden",String(!open));if(open)close.focus();else toggle.focus();}
+function show(name,hash=true){if(!views.some(v=>v.id==="page-"+name))name="home";views.forEach(v=>{let on=v.id==="page-"+name;v.classList.toggle("active",on);v.setAttribute("aria-hidden",String(!on));});links.forEach(a=>{let on=a.dataset.page===name;a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});let v=document.getElementById("page-"+name);subtitle.textContent=name==="home"?"Главная страница официального портала":"Раздел: "+v.dataset.title;if(hash)history.replaceState(null,"","#"+name);window.scrollTo({top:0,behavior:"smooth"});}
+toggle.addEventListener("click",()=>menu(!sidebar.classList.contains("is-open")));close.addEventListener("click",()=>menu(false));overlay.addEventListener("click",()=>menu(false));links.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();show(a.dataset.page);menu(false);}));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sidebar.classList.contains("is-open"))menu(false);});show(location.hash.slice(1)||"home",false);window.addEventListener("hashchange",()=>show(location.hash.slice(1)||"home",false));
 })();
-</script>
-</body>
-</html>
+const systems=[["Основной интерфейс","done","Завершено"],["Кнопка автомобилей","done","Завершено"],["Автомобили и физика","progress","Проверка"],["Система радара","progress","Проверка"],["Сохранение данных","progress","Проверка"],["Система торнадо","progress","Проверка"],["Награды за перехват","progress","Проверка"],["Спавн и игровые точки","progress","Проверка"]];
+systems.forEach(s=>{let row=document.createElement("div"),name=document.createElement("span"),status=document.createElement("span");row.className="system-item";name.className="system-name";name.textContent=s[0];status.className="system-status "+s[1];status.textContent=s[2];row.append(name,status);document.getElementById("systemList").append(row);});
+(()=>{
+const keys={comments:"tornado_interceptor_comments_v1",reviews:"tornado_interceptor_reviews_v1"},maxAge=30*24*60*60*1000;
+const cTab=document.getElementById("commentsTab"),rTab=document.getElementById("reviewsTab"),cPanel=document.getElementById("commentsPanel"),rPanel=document.getElementById("reviewsPanel"),cList=document.getElementById("commentsList"),rList=document.getElementById("reviewsList"),summary=document.getElementById("reviewsSummary");
+function status(id,msg){document.getElementById(id).textContent=msg;}function panel(comments){cPanel.hidden=!comments;rPanel.hidden=comments;cTab.classList.toggle("active",comments);rTab.classList.toggle("active",!comments);cTab.setAttribute("aria-selected",String(comments));rTab.setAttribute("aria-selected",String(!comments));}
+cTab.onclick=()=>panel(true);rTab.onclick=()=>panel(false);
+function read(key){try{let x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x:[];}catch(e){return null;}}
+function valid(x,review){return x&&typeof x.author==="string"&&x.author.length<=32&&typeof x.message==="string"&&x.message.length<=700&&Number.isFinite(Number(x.created_at))&&(!review||(Number.isInteger(Number(x.rating))&&Number(x.rating)>=1&&Number(x.rating)<=5));}
+function records(key,review){let all=read(key);if(!all)return null;let now=Date.now(),fresh=all.filter(x=>valid(x,review)&&now-Number(x.created_at)<maxAge&&now>=Number(x.created_at));if(fresh.length!==all.length)localStorage.setItem(key,JSON.stringify(fresh));return fresh;}
+function empty(el,msg){let d=document.createElement("div");d.className="feedback-empty";d.textContent=msg;el.append(d);}
+function renderItem(el,x,review){let a=document.createElement("article"),top=document.createElement("div"),author=document.createElement("span"),date=document.createElement("span");a.className="feedback-item";top.className="feedback-item-top";author.className="feedback-author";author.textContent=x.author;date.className="feedback-date";date.textContent=new Date(Number(x.created_at)).toLocaleDateString("ru-RU");top.append(author,date);a.append(top);if(review){let stars=document.createElement("div"),n=Number(x.rating);stars.className="feedback-stars";stars.textContent="★".repeat(n)+"☆".repeat(5-n);a.append(stars);}if(x.message){let m=document.createElement("div");m.className="feedback-message";m.textContent=x.message;a.append(m);}el.append(a);}
+function render(){let cs=records(keys.comments,false),rs=records(keys.reviews,true);cList.replaceChildren();rList.replaceChildren();if(cs===null)empty(cList,"Не удалось прочитать комментарии из памяти браузера.");else if(!cs.length)empty(cList,"Комментариев пока нет. Будьте первым!");else cs.sort((a,b)=>b.created_at-a.created_at).forEach(x=>renderItem(cList,x,false));if(rs===null){empty(rList,"Не удалось прочитать отзывы из памяти браузера.");summary.textContent="Не удалось рассчитать среднюю оценку.";}else if(!rs.length){empty(rList,"Отзывов пока нет. Оставьте первый!");summary.textContent="Пока нет оценок.";}else{rs.sort((a,b)=>b.created_at-a.created_at).forEach(x=>renderItem(rList,x,true));summary.textContent="Средняя оценка: "+(rs.reduce((s,x)=>s+Number(x.rating),0)/rs.length).toFixed(1)+" / 5 · Всего отзывов: "+rs.length;}}
+function submit(kind){let review=kind==="review",name=document.getElementById(review?"reviewName":"commentName").value.trim(),message=document.getElementById(review?"reviewText":"commentText").value.trim(),rating=Number(document.getElementById("reviewRating").value),key=review?keys.reviews:keys.comments,statusId=review?"reviewStatus":"commentStatus";if(!name||name.length>32){status(statusId,"Укажите имя длиной не более 32 символов.");return;}if(message.length>700||(!review&&!message)){status(statusId,"Текст должен быть не длиннее 700 символов и не должен быть пустым.");return;}if(review&&(!Number.isInteger(rating)||rating<1||rating>5)){status(statusId,"Выберите оценку от 1 до 5 звёзд.");return;}let all=records(key,review);if(all===null){status(statusId,"Нет доступа к LocalStorage. Проверьте настройки браузера.");return;}let item={author:name,message,created_at:Date.now()};if(review)item.rating=rating;all.unshift(item);try{localStorage.setItem(key,JSON.stringify(all));document.getElementById(review?"reviewForm":"commentForm").reset();status(statusId,"Сохранено в этом браузере. Запись автоматически удалится через 30 дней.");render();}catch(e){status(statusId,"Не удалось сохранить запись. Проверьте хранилище браузера.");}}
+document.getElementById("commentForm").addEventListener("submit",e=>{e.preventDefault();submit("comment");});document.getElementById("reviewForm").addEventListener("submit",e=>{e.preventDefault();submit("review");});document.addEventListener("visibilitychange",()=>{if(!document.hidden)render();});window.addEventListener("storage",e=>{if(Object.values(keys).includes(e.key))render();});render();
+})();
+</script></body></html>
